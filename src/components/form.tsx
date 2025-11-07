@@ -1,7 +1,6 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
 import { useContacts } from "@/contexts/contacts-context"
 import { Button } from "./button"
@@ -53,11 +52,13 @@ export function FormModal() {
 
     try {
       setLoading(true)
+      console.log("Form: Submitting contact with data:", formData)
       await addContact(formData)
+      console.log("Form: Contact added successfully")
       setFormData({ firstName: "", lastName: "", email: "", favorite: false })
       setShowForm(false)
     } catch (err) {
-      console.error("[v0] Error creating contact:", err)
+      console.error("Form: Error creating contact:", err)
       setFormError("Failed to create contact. Please try again.")
     } finally {
       setLoading(false)

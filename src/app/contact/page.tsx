@@ -7,7 +7,7 @@ import { Card } from "@/components/card"
 import { FormModal } from "@/components/form"
 import { Button } from "@/components/button"
 
-const ITEMS_PER_PAGE = 16 // 4 rows x 4 columns
+const ITEMS_PER_PAGE = 16
 
 export default function ContactsPage() {
   const { contacts, loading, error, showForm, toggleFavorite, deleteContact } = useContacts()

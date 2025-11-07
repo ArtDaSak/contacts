@@ -37,14 +37,17 @@ export function ContactsProvider({ children }: { children: ReactNode }) {
     try {
       setLoading(true)
       setError(null)
+      console.log("Fetching contacts from:", API_URL)
       const response = await fetch(API_URL)
+      console.log("Fetch response status:", response.status)
       if (!response.ok) throw new Error("Failed to fetch contacts")
       const data = await response.json()
+      console.log("Contacts loaded:", data.length, "items")
       setContacts(data)
     } catch (err) {
       const errorMsg = err instanceof Error ? err.message : "Error loading contacts"
       setError(errorMsg)
-      console.error("[v0] Error fetching contacts:", err)
+      console.error("Error fetching contacts:", err)
     } finally {
       setLoading(false)
     }
@@ -57,16 +60,24 @@ export function ContactsProvider({ children }: { children: ReactNode }) {
   const addContact = useCallback(async (newContact: Omit<Contact, "id">) => {
     try {
       setError(null)
+      console.log("Adding contact with data:", newContact)
       const response = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newContact),
       })
-      if (!response.ok) throw new Error("Failed to create contact")
+      console.log("Create response status:", response.status)
+      if (!response.ok) {
+        const errorText = await response.text()
+        console.error("Server error response:", errorText)
+        throw new Error(`Failed to create contact: ${response.status}`)
+      }
       const createdContact = await response.json()
+      console.log("Contact created successfully:", createdContact)
       setContacts((prev) => [createdContact, ...prev])
     } catch (err) {
       const errorMsg = err instanceof Error ? err.message : "Error creating contact"
+      console.error("Error in addContact:", errorMsg, err)
       setError(errorMsg)
       throw err
     }
@@ -75,6 +86,7 @@ export function ContactsProvider({ children }: { children: ReactNode }) {
   const updateContact = useCallback(async (id: string, updates: Partial<Contact>) => {
     try {
       setError(null)
+      console.log("Updating contact", id, "with:", updates)
       const response = await fetch(`${API_URL}/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -82,6 +94,7 @@ export function ContactsProvider({ children }: { children: ReactNode }) {
       })
       if (!response.ok) throw new Error("Failed to update contact")
       const updatedContact = await response.json()
+      console.log("Contact updated:", updatedContact)
       setContacts((prev) => prev.map((c) => (c.id === id ? updatedContact : c)))
     } catch (err) {
       const errorMsg = err instanceof Error ? err.message : "Error updating contact"
@@ -93,8 +106,10 @@ export function ContactsProvider({ children }: { children: ReactNode }) {
   const deleteContact = useCallback(async (id: string) => {
     try {
       setError(null)
+      console.log("Deleting contact", id)
       const response = await fetch(`${API_URL}/${id}`, { method: "DELETE" })
       if (!response.ok) throw new Error("Failed to delete contact")
+      console.log("Contact deleted successfully")
       setContacts((prev) => prev.filter((c) => c.id !== id))
     } catch (err) {
       const errorMsg = err instanceof Error ? err.message : "Error deleting contact"

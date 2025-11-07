@@ -22,13 +22,23 @@ export function Navbar() {
         alignItems: "center",
       }}
     >
-      {/* Logo */}
+{/* Logo */}
       <Link
         href="/"
-        style={{ textDecoration: "none", fontSize: "24px", fontWeight: "bold", color: "var(--raisin-black)" }}
+        style={{
+          textDecoration: "none",
+          fontSize: "24px",
+          fontWeight: "bold",
+          color: "var(--raisin-black)",
+        }}
       >
-        C
+        <img
+          src="/logo.png"
+          alt="Globant Logo"
+          style={{ height: "40px", width: "auto" }}
+        />
       </Link>
+
 
       {/* Nav Links */}
       <div style={{ display: "flex", gap: "32px", alignItems: "center" }}>

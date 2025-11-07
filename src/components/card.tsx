@@ -89,17 +89,29 @@ export function Card({ contact, variant = "contact-list", onToggleFavorite, onRe
 
         {variant === "overview-contact" && (
           <Button variant="icon" onClick={onToggleFavorite} style={{ fontSize: "18px" } as any}>
-            💚
+          <img
+            src="/heart.svg"
+            alt="Globant Logo"
+            style={{ height: "25px", width: "auto" }}
+          />
           </Button>
         )}
 
         {variant === "contact-list" && !contact.favorite && (
           <>
             <Button variant="icon" onClick={onToggleFavorite} style={{ fontSize: "18px" } as any}>
-              💚
+            <img
+              src="/heart.svg"
+              alt="Globant Logo"
+              style={{ height: "25px", width: "auto" }}
+            />
             </Button>
             <Button variant="icon" onClick={onDelete} style={{ fontSize: "18px" } as any}>
-              🗑️
+                        <img
+            src="/delete.svg"
+            alt="Globant Logo"
+            style={{ height: "20px", width: "auto" }}
+          />
             </Button>
           </>
         )}
@@ -114,7 +126,11 @@ export function Card({ contact, variant = "contact-list", onToggleFavorite, onRe
               ❌
             </Button>
             <Button variant="icon" onClick={onDelete} style={{ fontSize: "18px" } as any}>
-              🗑️
+            <img
+              src="/delete.svg"
+              alt="Globant Logo"
+              style={{ height: "20x", width: "auto" }}
+            />
             </Button>
           </>
         )}
