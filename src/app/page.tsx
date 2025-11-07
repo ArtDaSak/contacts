@@ -1,66 +1,94 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client"
 
-export default function Home() {
+import { useContacts } from "@/contexts/contacts-context"
+import { Navbar } from "@/components/navbar"
+import { Card } from "@/components/card"
+import { FormModal } from "@/components/form"
+
+export default function Overview() {
+  const { contacts, loading, error, showForm, toggleFavorite, deleteContact } = useContacts()
+
+  if (loading) {
+    return (
+      <div>
+        <Navbar />
+        <div style={{ textAlign: "center", padding: "40px 20px" }}>
+          <p>Loading contacts...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div>
+        <Navbar />
+        <div style={{ textAlign: "center", padding: "40px 20px", color: "var(--blush)" }}>
+          <p>Error: {error}</p>
+        </div>
+      </div>
+    )
+  }
+
+  const favorites = contacts.filter((c) => c.favorite)
+  const nonFavorites = contacts.filter((c) => !c.favorite)
+
+  const displayFavorites = favorites.slice(0, 4)
+  const displayContacts = nonFavorites.slice(0, 12)
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div>
+      <Navbar />
+
+      <main style={{ padding: "32px 24px", maxWidth: "1200px", margin: "0 auto" }}>
+        {/* Favorites Section */}
+        {displayFavorites.length > 0 && (
+          <section style={{ marginBottom: "48px" }}>
+            <h2 className="section-title" style={{ borderBottomColor: "var(--pear)" }}>
+              Favorites
+            </h2>
+            <div className="grid-4">
+              {displayFavorites.map((contact) => (
+                <Card
+                  key={contact.id}
+                  contact={contact}
+                  variant="overview-favorite"
+                  onRemoveFavorite={() => toggleFavorite(contact.id)}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Contact List Section */}
+        {displayContacts.length > 0 && (
+          <section>
+            <h2 className="section-title" style={{ borderBottomColor: "var(--pear)" }}>
+              Contact List
+            </h2>
+            <div className="grid-4">
+              {displayContacts.map((contact) => (
+                <Card
+                  key={contact.id}
+                  contact={contact}
+                  variant="overview-contact"
+                  onToggleFavorite={() => toggleFavorite(contact.id)}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Empty State */}
+        {displayFavorites.length === 0 && displayContacts.length === 0 && (
+          <div style={{ textAlign: "center", padding: "40px 20px" }}>
+            <p>No contacts yet. Click +NEW to create one.</p>
+          </div>
+        )}
       </main>
+
+      {/* Form Modal */}
+      {showForm && <FormModal />}
     </div>
-  );
+  )
 }
